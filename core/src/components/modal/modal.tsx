@@ -646,6 +646,10 @@ export class Modal implements ComponentInterface, OverlayInterface {
 
     writeTask(() => this.el.classList.add('show-modal'));
 
+		// Recalculate content dimensions before showing the modal so the initial
+    // paint uses the final content offset and background geometry.
+    await this.recalculateContentDimensions();
+
     // Recalculate isSheetModal before safe-area setup because framework
     // bindings (e.g., Angular) may not have been applied when componentWillLoad ran.
     this.isSheetModal = this.breakpoints !== undefined && this.initialBreakpoint !== undefined;
@@ -1515,6 +1519,18 @@ export class Modal implements ComponentInterface, OverlayInterface {
 
     const { contentEl, hasFooter } = this.findContentAndFooter();
     this.applyFullscreenSafeAreaTo(contentEl, hasFooter);
+  }
+
+	/**
+	 * Recalculates the inner ion-content dimensions after the modal has mounted so
+	 * its offsets and background geometry reflect the modal's final size before it is shown.
+	 */
+  private async recalculateContentDimensions(): Promise<void> {
+    const contentEl = findIonContent(this.el) as HTMLIonContentElement | null;
+
+    if (contentEl) {
+      await contentEl.recalculateDimensions();
+    }
   }
 
   /**
