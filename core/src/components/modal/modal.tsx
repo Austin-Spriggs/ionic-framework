@@ -1526,7 +1526,7 @@ export class Modal implements ComponentInterface, OverlayInterface {
 	 * its offsets and background geometry reflect the modal's final size before it is shown.
 	 */
   private async recalculateContentDimensions(): Promise<void> {
-    const contentEl = findIonContent(this.el) as HTMLIonContentElement | null;
+    const contentEl = this.el.querySelector('ion-content') as HTMLIonContentElement | null;
 
     if (contentEl) {
       await contentEl.recalculateDimensions();
